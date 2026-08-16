@@ -1,3 +1,13 @@
 packages:
   - "backend"
   - "frontend"
+
+# pnpm 10 blocks dependency build scripts unless explicitly approved. Declaring
+# them at the workspace root ensures they run whether install happens at the
+# root or inside a package (e.g. Vercel building the backend subproject).
+onlyBuiltDependencies:
+  - "@prisma/client"
+  - "@prisma/engines"
+  - "@swc/core"
+  - bcrypt
+  - prisma
